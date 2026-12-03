@@ -20,8 +20,9 @@ Reuters / NPR coverage that morning):
      alleged sabotage and arson plots.
   6. At least 50 migrants die as a boat capsizes off Mauritania.
 Also today: the California storm floods Los Angeles (10 in. of
-rain in Thousand Oaks, one person missing) and Gukesh draws Game 7
-of the World Chess Championship.
+rain in Thousand Oaks, one person missing), Gukesh draws Game 7
+of the World Chess Championship, and NASA grows strawberries in
+chambers mimicking the space station.
 """
 
 import os
@@ -289,27 +290,35 @@ def beijing(cv, x, y, w, h):
 
 
 def kyiv(cv, x, y, w, h):
-    """Embassy colonnade with a blast starburst and smoke."""
+    """Kyiv skyline under attack, with the Ukrainian flag."""
     cv.rect(x, y, w, h, (226, 214, 188))
-    cv.circle(x + w - 70, y + 30, 20, (255, 214, 130))
-    # building
-    cv.rect(x + 30, y + h - 62, w - 140, 62, (240, 236, 224))
-    cv.rect(x + 22, y + h - 74, w - 124, 12, NAVY)
-    for i in range(5):
-        cx = x + 48 + i * 52
-        cv.rect(cx, y + h - 62, 14, 62, NAVY)
-    cv.rect(x + 30, y + h - 62, w - 140, 4, NAVY)
-    # blast
-    bx, by = x + w - 62, y + h - 78
+    cv.circle(x + w - 70, y + 28, 18, (255, 214, 130))
+    # skyline: dark buildings of varied height
+    base = y + h - 6
+    heights = [52, 68, 44, 76, 58, 40, 64]
+    bx = x + 24
+    bw = (w - 48) // len(heights)
+    for hh in heights:
+        cv.rect(bx, base - hh, bw - 6, hh, NAVY)
+        for wy in range(base - hh + 8, base - 8, 14):
+            cv.rect(bx + 6, wy, 5, 6, GOLD)
+        bx += bw
+    # Ukrainian flag on a pole, in front of the skyline
+    cv.vline(x + 14, y + 22, 52, INK, 3)
+    cv.rect(x + 17, y + 22, 44, 13, (0, 91, 187))
+    cv.rect(x + 17, y + 35, 44, 13, (255, 213, 0))
+    # blast starburst over the rooftops
+    bx2, by2 = x + w - 78, y + 26
     for ang in range(0, 360, 30):
         import math
-        r = 34 if ang % 60 == 0 else 20
-        ex = int(bx + r * math.cos(math.radians(ang)))
-        ey = int(by + r * math.sin(math.radians(ang)))
-        cv.line(bx, by, ex, ey, ORANGE, 4)
-    cv.circle(bx, by, 12, GOLD)
-    cv.circle(x + 60, y + 26, 12, GREY)
-    cv.circle(x + 84, y + 18, 9, GREY)
+        r = 30 if ang % 60 == 0 else 18
+        ex = int(bx2 + r * math.cos(math.radians(ang)))
+        ey = int(by2 + r * math.sin(math.radians(ang)))
+        cv.line(bx2, by2, ex, ey, ORANGE, 4)
+    cv.circle(bx2, by2, 11, GOLD)
+    # smoke
+    cv.circle(x + 70, y + 22, 11, GREY)
+    cv.circle(x + 92, y + 16, 8, GREY)
     cv.rect(x, y + h - 6, w, 6, INK)
 
 
@@ -391,15 +400,15 @@ def story_block(cv, x, y, w, kicker, headline, deck, scene, icon_h):
     cv.text(x, y, kicker, 2, RED)
     y += 22
     hy = y
-    max_chars = w // 18
+    max_chars = w // 24
     for line in wrap(headline, max_chars):
-        cv.text(x, hy, line, 3, INK)
-        hy += 27
-    y = hy + 6
+        cv.text(x, hy, line, 4, INK)
+        hy += 36
+    y = hy + 4
     if scene is not None:
         scene(cv, x, y, w, icon_h)
-        y += icon_h + 10
-    return cv.para(x, y, deck, 2, (60, 60, 60), w)
+        y += icon_h + 8
+    return cv.para(x, y, deck, 2, (60, 60, 60), w, pitch=16)
 
 
 def main():
@@ -417,15 +426,15 @@ def main():
     # ---- lead story: Kim and Xi
     cv.text(30, 190, "LEAD STORY  -  CHINA / NORTH KOREA", 2, RED)
     hy = 216
-    for line in wrap("KIM AND XI MEET IN BEIJING", 23):
-        cv.text(30, hy, line, 4, INK)
-        hy += 36
-    cv.para(30, 300, "Kim Jong Un makes his first state visit to China "
+    for line in wrap("KIM AND XI MEET IN BEIJING", 18):
+        cv.text(30, hy, line, 5, INK)
+        hy += 44
+    cv.para(30, 312, "Kim Jong Un makes his first state visit to China "
             "- the first by a North Korean leader since 1982. Xi "
             "pledges unwavering support as the two vow deeper "
             "ties, with no mention of denuclearisation.", 2,
             (60, 60, 60), 560)
-    cv.text(30, 404, "21-GUN SALUTE IN BEIJING", 2, RED)
+    cv.text(30, 412, "21-GUN SALUTE IN BEIJING", 2, RED)
     beijing(cv, 620, 190, 374, 236)
     rule(cv, 446, 2)
 
@@ -471,8 +480,8 @@ def main():
     cv.rect(30, 922, 964, 48, NAVY)
     cv.text(48, 930, "ALSO TODAY: CALIFORNIA STORM FLOODS LOS ANGELES - "
             "10 IN. OF RAIN, 1 MISSING", 2, PAPER)
-    cv.text(48, 949, "GUKESH DRAWS GAME 7 IN THE WORLD CHESS "
-            "CHAMPIONSHIP", 2, GOLD)
+    cv.text(48, 949, "GUKESH DRAWS GAME 7  -  NASA GROWS STRAWBERRIES IN "
+            "SPACE-LIKE CHAMBERS", 2, GOLD)
     cv.text(30, 984, "AS REPORTED ON 3 DECEMBER 2026  -  AP  -  BBC  -  "
             "REUTERS  -  NPR", 2, GREY)
 

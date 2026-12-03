@@ -1,6 +1,6 @@
-[![News image 2026-12-03](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/c/news-image-20261203)
-[![Rank](https://make.fun/badge/news-image-20261203/Vins1206/news-image-20261203/rank.svg)](https://make.fun/c/news-image-20261203)
-[![Reward](https://make.fun/badge/news-image-20261203/Vins1206/news-image-20261203/reward.svg)](https://make.fun/c/news-image-20261203)
+[![News image 2026-12-03](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203)
+[![Rank](https://make.fun/badge/news-image-20261203/Vins1206/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203)
+[![Reward](https://make.fun/badge/news-image-20261203/Vins1206/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203)
 
 # news-image-20261203 — The World Today
 
@@ -25,7 +25,8 @@ Six stories reported on 3 December 2026, plus an "also today" strip:
 6. **50 die as a migrant boat capsizes off Mauritania** — dozens more
    missing.
 7. Also today: the California storm floods Los Angeles (10 in. of rain,
-   1 missing) and Gukesh draws Game 7 of the World Chess Championship.
+   1 missing), Gukesh draws Game 7 of the World Chess Championship, and
+   NASA grows strawberries in chambers mimicking the space station.
 
 ## How to run
 
@@ -40,5 +41,5 @@ byte-identical output.
 
 ## Entry
 
-Built for the [make.fun competition](https://make.fun/c/news-image-20261203)
+Built for the [make.fun competition](https://make.fun/bounty/news-image-20261203)
 "Sum up 3 December's world news in one image" ($100, top 50 share).
